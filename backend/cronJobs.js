@@ -1,4 +1,3 @@
-// cronJobs.js
 const cron = require('node-cron');
 const { sendReminderEmail } = require('./utils/nodemailer');
 const Habit = require('./models/Habit');
@@ -19,8 +18,8 @@ const cronJobs = () => {
         if (habitReminderTime === currentTime) {
           const user = await User.findById(habit.user); // Get the user for the habit
           if (user && user.email) {
-            // Send reminder email to the user
-            sendReminderEmail(user.email, habit.name, habit.reminderTime);
+            // Correctly pass user.name to the sendReminderEmail function
+            sendReminderEmail(user.email, habit.name, user.name);
           }
         }
       }
