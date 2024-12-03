@@ -33,7 +33,7 @@ const habitSchema = new mongoose.Schema({
     default: 'daily',
   },
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   progress: [
     {
       date: { type: Date, required: true },
