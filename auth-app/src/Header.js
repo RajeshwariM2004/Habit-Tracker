@@ -4,12 +4,12 @@ import axios from 'axios';
 import './Header.css';
 import { jwtDecode } from 'jwt-decode';// Corrected import
 import Calendar from 'react-calendar';
-import { Line, Pie,Bar } from 'react-chartjs-2';
-import { Chart as ChartJS,BarElement, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
+import { Line, Pie, Bar } from 'react-chartjs-2';
+import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 
 Modal.setAppElement('#root');
 // Register necessary chart.js components
-ChartJS.register(CategoryScale,BarElement, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+ChartJS.register(CategoryScale, BarElement, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 
 const Header = () => {
@@ -316,16 +316,16 @@ const Header = () => {
 
       {/* Habit List Section */}
       <div className="habit-list">
-   
+
         <h2>Your Habits</h2>
         {habits.map((habit) => (
           <div className="habit-card" key={habit._id}>
             <div className="habit-header">
-              
+
               <div className="habit-name-container">
-                
+
                 <h3 className="habit-name">{habit.name}</h3> <br></br>{habit.frequency} :{habit.reminderTime}<br></br>{habit.description}
-                
+
               </div>
               <div className="habit-actions">
                 <button
@@ -361,9 +361,9 @@ const Header = () => {
 
               </div>
             </div>
-          
-      </div>
-   
+
+          </div>
+
 
         ))}
       </div>
@@ -528,61 +528,61 @@ const Header = () => {
       </Modal>
 
       <Modal
-  isOpen={showStatsModal}
-  onRequestClose={() => setShowStatsModal(false)}
-  contentLabel="Habit Statistics Modal"
-  className="habit-modal1"
-  overlayClassName="habit-modal-overlay1"
-><button className="modal-close-button" onClick={() => setShowStatsModal(false)}>✖</button>
-  <h2>{habitStats?.name} - Statistics</h2>
-  {habitStats && (
-    <div className="stats-container">
-     
-        Start Date: {new Date(habitStats.startDate).toLocaleDateString()}
-        <br />
-        Category: {habitStats.category || 'Not specified'}
- 
-      <br></br>
-      <br></br>
-      <div className="stats-container1">
+        isOpen={showStatsModal}
+        onRequestClose={() => setShowStatsModal(false)}
+        contentLabel="Habit Statistics Modal"
+        className="habit-modal1"
+        overlayClassName="habit-modal-overlay1"
+      ><button className="modal-close-button" onClick={() => setShowStatsModal(false)}>✖</button>
+        <h2>{habitStats?.name} - Statistics</h2>
+        {habitStats && (
+          <div className="stats-container">
 
-  <div className="progress-info">
-    <h3>Progress</h3>
-    Completed: {habitStats.progress.filter(p => p.status === 'completed').length}<br></br>
-    Skipped: {habitStats.progress.filter(p => p.status === 'skipped').length}
-  </div>
+            Start Date: {new Date(habitStats.startDate).toLocaleDateString()}
+            <br />
+            Category: {habitStats.category || 'Not specified'}
 
-  <div className="rewards-info">
-    <h3>Rewards:</h3>
-    <p>Points: {habitStats.rewards.points}</p>
-  </div>
-</div>
-<br></br>
+            <br></br>
+            <br></br>
+            <div className="stats-container1">
+
+              <div className="progress-info">
+                <h3>Progress</h3>
+                Completed: {habitStats.progress.filter(p => p.status === 'completed').length}<br></br>
+                Skipped: {habitStats.progress.filter(p => p.status === 'skipped').length}
+              </div>
+
+              <div className="rewards-info">
+                <h3>Rewards:</h3>
+                <p>Points: {habitStats.rewards.points}</p>
+              </div>
+            </div>
+            <br></br>
 
 
-      <div className="calendar-and-chart">
-        {/* Calendar view */}
-        <div className="calendar-container">
-          <h4>Calendar:</h4>
-          <Calendar
-            tileContent={({ date }) => {
-              const progress = habitStats.progress.find(p => new Date(p.date).toLocaleDateString() === date.toLocaleDateString());
-              return progress ? <div className={progress.status}>{progress.status === 'completed' ? '✔' : '✖'}</div> : null;
-            }}
-          />
-        </div>
+            <div className="calendar-and-chart">
+              {/* Calendar view */}
+              <div className="calendar-container">
+                <h4>Calendar:</h4>
+                <Calendar
+                  tileContent={({ date }) => {
+                    const progress = habitStats.progress.find(p => new Date(p.date).toLocaleDateString() === date.toLocaleDateString());
+                    return progress ? <div className={progress.status}>{progress.status === 'completed' ? '✔' : '✖'}</div> : null;
+                  }}
+                />
+              </div>
 
-        {/* Progress Chart */}
-        <div className="chart-container">
-          <h4>Progress Chart:</h4>
-          <Bar data={progressDataForChart()} />
-        </div>
-      </div>
+              {/* Progress Chart */}
+              <div className="chart-container">
+                <h4>Progress Chart:</h4>
+                <Bar data={progressDataForChart()} />
+              </div>
+            </div>
 
-      
-    </div>
-  )}
-</Modal>
+
+          </div>
+        )}
+      </Modal>
 
 
 

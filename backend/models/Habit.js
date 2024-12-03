@@ -44,7 +44,7 @@ const habitSchema = new mongoose.Schema({
   // New Rewards Field
   rewards: {
     points: { type: Number, default: 0 }, // Total points earned for the habi// List of badge names earned
-    message: { type: String, default:'' },
+    message: { type: String, default: '' },
   },
 });
 
