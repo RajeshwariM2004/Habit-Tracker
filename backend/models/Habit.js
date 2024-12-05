@@ -33,7 +33,7 @@ const habitSchema = new mongoose.Schema({
     default: 'daily',
   },
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  
   progress: [
     {
       date: { type: Date, required: true },
@@ -44,7 +44,7 @@ const habitSchema = new mongoose.Schema({
   // New Rewards Field
   rewards: {
     points: { type: Number, default: 0 }, // Total points earned for the habi// List of badge names earned
-    message: { type: String, default: '' },
+    message: { type: String, default:'' },
   },
 });
 
