@@ -174,7 +174,7 @@ const scheduleReminder = (habit, user,) => {
   // Schedule the job
   schedule.scheduleJob({ hour: parseInt(hours), minute: parseInt(minutes) }, async () => {
     const mailOptions = {
-      from: 'rajeshwarim20004@gmail.com',
+      from: 'your Email ID',
       to: user.email, // Replace with the user's email
       subject: `Reminder: ${name}`,
       text: `Hi ${user.name},\n\nThis is a reminder for your habit: ${name}.\n\nKeep up the good work!\n\nBest regards,\nTrackify`,

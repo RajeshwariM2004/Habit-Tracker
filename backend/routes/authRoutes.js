@@ -18,7 +18,7 @@ router.post('/register', async (req, res) => {
     const newUser = new User({ name, email, password: hashedPassword });
     await newUser.save();
 
-    const token = jwt.sign({ id: newUser._id }, 'yourefde70f51cef4b21eb4ded0230aa5f4099d4cb2e403e413341a920375032309129b62e86a7b7c5391692bf27cf58c2e39af1e44be11682ac42eab673a525d569', { expiresIn: '1h' });
+    const token = jwt.sign({ id: newUser._id }, 'your JWT_SECRET KEY', { expiresIn: '1h' });
     res.status(201).json({ token });
   } catch (error) {
     res.status(500).json({ message: 'Something went wrong' });
@@ -36,7 +36,7 @@ router.post('/login', async (req, res) => {
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) return res.status(400).json({ message: 'Invalid credentials' });
 
-    const token = jwt.sign({ id: user._id }, 'yourefde70f51cef4b21eb4ded0230aa5f4099d4cb2e403e413341a920375032309129b62e86a7b7c5391692bf27cf58c2e39af1e44be11682ac42eab673a525d569', { expiresIn: '1h' });
+    const token = jwt.sign({ id: user._id }, 'your JWT_SECRET KEY ', { expiresIn: '1h' });
     res.status(200).json({ token });
   } catch (error) {
     res.status(500).json({ message: 'Something went wrong' });
